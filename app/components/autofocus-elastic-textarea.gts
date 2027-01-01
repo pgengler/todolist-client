@@ -1,4 +1,4 @@
-import ElasticTextarea from './elastic-textarea';
+import TextArea from './text-area';
 import autofocusAndSelect from '../modifiers/autofocus-and-select';
 import type { TOC } from '@ember/component/template-only';
 
@@ -12,10 +12,11 @@ interface AutofocusElasticTextareaSignature {
 }
 
 export default <template>
-  <ElasticTextarea
+  <TextArea
     @value={{@value}}
     @onEnterPressed={{@onEnterPressed}}
     @onEscapePressed={{@onEscapePressed}}
+    class="elastic"
     {{autofocusAndSelect}}
     ...attributes
   />

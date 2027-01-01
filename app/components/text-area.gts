@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { on } from '@ember/modifier';
 
-interface SingleLineTextareaSignature {
+interface TextAreaSignature {
   Args: {
     onEnterPressed?: (value: string) => void;
     onEscapePressed?: () => void;
@@ -11,7 +11,7 @@ interface SingleLineTextareaSignature {
   Element: HTMLTextAreaElement;
 }
 
-export default class SingleLineTextarea extends Component<SingleLineTextareaSignature> {
+export default class TextArea extends Component<TextAreaSignature> {
   @action
   handleKeyDown(event: KeyboardEvent) {
     if (event.key !== 'Enter') return;

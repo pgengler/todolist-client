@@ -9,7 +9,7 @@ import { on } from '@ember/modifier';
 import preventDefault from '../helpers/prevent-default';
 import SingleTask from './single-task';
 import draggableTask from '../modifiers/draggable-task';
-import ElasticTextarea from './elastic-textarea';
+import TextArea from './text-area';
 import type Task from 'ember-todo/models/task';
 import type List from 'ember-todo/models/list';
 import type FlashMessagesService from 'ember-cli-flash/services/flash-messages';
@@ -168,10 +168,10 @@ export default class TaskList extends Component<TaskListSignature> {
         {{/each}}
 
         <li class="task">
-          <ElasticTextarea
+          <TextArea
             @onEscapePressed={{this.clearTextarea}}
             @onEnterPressed={{this.addTask}}
-            class="new-task"
+            class="new-task elastic"
             id={{this.newTaskFieldId}}
             placeholder="Add new task"
             data-test-new-task
