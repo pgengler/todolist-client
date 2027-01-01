@@ -39,4 +39,27 @@ module('Integration | Component | DatePickerIcon', function (hooks) {
     let highlightedDates = Array.from(selectedDayElements).map((elem) => elem.textContent.trim());
     assert.deepEqual(highlightedDates, ['4', '5', '6']);
   });
+
+  test('clicking ouside the calendar closes it without selecting a date', async function (assert) {
+    const dateSelected = () => assert.step('@dateSelected was triggered');
+    const dateRange = {
+      start: parse('2027-01-01', 'yyyy-MM-dd', new Date()),
+      end: parse('2027-01-06', 'yyyy-MM-dd', new Date()),
+    };
+    await render(
+      <template>
+        <button type="button" data-test-other-element>Something else</button>
+        <DatePickerIcon @dateSelected={{dateSelected}} @dateRange={{dateRange}} data-test-change-date />
+      </template>
+    );
+
+    assert.dom('.date-picker-content').doesNotExist('calendar is not shown initially');
+
+    await click('[data-test-change-date]');
+    assert.dom('.date-picker-content').exists('calendar is shown after clicking the date picker icon');
+
+    await click('[data-test-other-element]');
+    assert.dom('.date-picker-content').doesNotExist('calendar is hidden after clicking outside');
+    assert.verifySteps([], '@dateSelected was not triggered');
+  });
 });
