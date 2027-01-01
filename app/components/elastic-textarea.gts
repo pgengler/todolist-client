@@ -1,5 +1,4 @@
 import SingleLineTextarea from './single-line-textarea';
-import elasticTextarea from '../modifiers/elastic-textarea';
 import type { TOC } from '@ember/component/template-only';
 
 interface ElasticTextareaSignature {
@@ -16,7 +15,7 @@ export default <template>
     @value={{@value}}
     @onEnterPressed={{@onEnterPressed}}
     @onEscapePressed={{@onEscapePressed}}
-    {{elasticTextarea}}
+    class="elastic-textarea"
     ...attributes
   />
 </template> satisfies TOC<ElasticTextareaSignature>;

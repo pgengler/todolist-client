@@ -132,7 +132,6 @@ export default class TaskList extends Component<TaskListSignature> {
   clearTextarea(): void {
     const textarea = document.getElementById(this.newTaskFieldId) as HTMLTextAreaElement;
     textarea.value = '';
-    textarea.dispatchEvent(new Event('input'));
   }
 
   @action
