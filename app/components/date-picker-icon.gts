@@ -3,8 +3,28 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
 import { on } from '@ember/modifier';
+import { modifier } from 'ember-modifier';
 import RangeDatepicker from './range-datepicker';
 import type { DateRange } from 'ember-todo/services/selected-date';
+
+const onClickOutside = modifier(function (
+  element: HTMLDivElement,
+  [callback]: [callback: (this: void, event: MouseEvent) => void],
+  { when }: { when: boolean }
+) {
+  if (!when) return;
+
+  const clickHandler = (event: MouseEvent) => {
+    if (!element.contains(event.target as Node)) {
+      callback(event);
+    }
+  };
+  document.addEventListener('click', clickHandler);
+
+  return () => {
+    document.removeEventListener('click', clickHandler);
+  };
+});
 
 interface DatePickerIconSignature {
   Args: {
@@ -24,12 +44,17 @@ export default class DatePickerIcon extends Component<DatePickerIconSignature> {
   }
 
   @action
+  closeCalendar(): void {
+    this.showingCalendar = false;
+  }
+
+  @action
   toggleCalendar(): void {
     this.showingCalendar = !this.showingCalendar;
   }
 
   <template>
-    <div>
+    <div {{onClickOutside this.closeCalendar when=this.showingCalendar}}>
       <FaIcon @icon="calendar-alt" @prefix="far" {{on "click" this.toggleCalendar}} ...attributes />
       {{#if this.showingCalendar}}
         <RangeDatepicker
